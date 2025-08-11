@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List</title>
+  <link rel="stylesheet" href="employees.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo"><img src="../assets/Ntts logo1.png" alt=""></div>
+      <ul>
+        <li class="dropdown">
+          <ul>
+            <li class="active">Employee</li>
+            <li id="logoutBtn">Logout</li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h2>Employees List</h2>
+        <div>
+          <label >Search:</label>
+          <input type="text" placeholder="Search">
+          <button>Filter</button>
+          <button>Add Employee</button>
+          <button>Export</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Employees</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>DOJ</th>
+            <th>Technology</th>
+            <th>Technology Ratings</th>
+            <th>Payroll Status</th>
+            <th>Efficiency Level</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prasad Jambhale</td>
+            <td>Male</td>
+            <td>8356937625</td>
+            <td>prasad.jambhale@example.com</td>
+            <td>09 Nov 2024</td>
+            <td>React</td>
+            <td>NA</td>
+            <td><input type="checkbox"></td>
+            <td>—</td>
+            <td>Urgent</td>
+          </tr>
+          <!-- Repeat rows here -->
+        </tbody>
+      </table>
+    </main>
+  </div>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="employees.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NTTS Login</title>
+    <link rel="stylesheet" href="login.css" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <div class="auth-wrapper auth-cover">
+      <div class="auth-inner">
+        <div class="auth-content">
+          <div class="auth-image">
+            <div class="ntts-logo">
+              <a class="brand-logo" href="#">
+                <img
+                  class="fallback-logo"
+                  src="../assets/Ntts logo1.png"
+                  alt="logo"
+                  height="40"
+                />
+              </a>
+            </div>
+            <img
+              class="img-fluid"
+              src="../assets/Login.svg"
+              alt="Login Cover"
+            />
+          </div>
+
+          <div class="auth-form">
+            <h2 class="fw-bold mb-1">Welcome to NTTS! 👋</h2>
+            <p>Please sign-in to your account and start the adventure</p>
+
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginEmail">Email ID</label>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  name="loginEmail"
+                  placeholder="john@example.com"
+                  required
+                />
+                <span class="error-message" id="emailError"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="loginPassword">Password</label>
+                  <a href="/forgot-password" class="forgot-link"
+                    >Forgot Password?</a
+                  >
+                </div>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  placeholder="••••••••"
+                  required
+                />
+                <span class="error-message" id="passwordError"></span>
+              </div>
+
+              <div class="form-check">
+                <input type="checkbox" id="rememberMe" />
+                <label for="rememberMe">Remember Me</label>
+              </div>
+
+              <button type="submit" id="loginBtn">Sign in</button>
+
+              <a href="/Login/LoginWithOtp.html" class="otp-link">Sign in with OTP</a>
+
+              <div class="google-signin-button" id="googleLogin">
+                <img src="../assets/googleLogo.png" alt="Google" />
+                Sign in with Google
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>
