@@ -1,91 +1,271 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+body {
   font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f8f8fc;
 }
 
-.page-container {
+.container {
   display: flex;
-  height: 100vh;
 }
 
-/* Sidebar */
 .sidebar {
-  width: 250px;
-  background-color: #f8f8f8;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  width: 220px;
+  height: 100vh;
   padding: 20px;
 }
 
-.logo img {
-  width: 5rem;
-  font-size: 24px;
-  margin-bottom: 30px;
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #7a5cf5;
+  margin-bottom: 20px;
 }
 
-.sidebar ul {
+.menu {
   list-style: none;
+  padding: 0;
 }
 
-.sidebar li {
-  padding: 10px 0;
+.menu li {
+  padding: 10px;
   cursor: pointer;
 }
 
-.sidebar .active {
-  background-color: #6d5dfc;
-  color: white;
-  padding-left: 10px;
-  border-radius: 6px;
+.menu li:hover {
+  background: #f0f0ff;
 }
 
-/* Main Content */
+.dropdown .submenu {
+  display: none;
+  padding-left: 15px;
+}
+
+.dropdown:hover .submenu {
+  display: block;
+}
+
 .main-content {
   flex: 1;
   padding: 20px;
-  background: #fff;
+  background-color: white;
 }
 
 .top-bar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.search-actions {
+  display: flex;
   gap: 10px;
-  margin-bottom: 20px;
 }
-.top-barh2 {
-  color: #5e587a;
-  font-weight: 500;
-  font-size: 1.375rem;
+
+input[type="text"] {
+  padding: 5px;
 }
-.top-bar input {
-  width: 13.25rem;
+
+#addEmployeeBtn {
+  padding: 6px 12px;
+  border: none;
+  color: #fff;
+  background: #7a5cf5;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn:hover {
+  background: #684adf;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #fff;
+}
+
+.employee-table th,
+.employee-table td {
+  border: 1px solid #ddd;
   padding: 8px;
 }
 
-.top-bar button {
-  background-color: #7367f0;
-  color: white;
-  border: none;
-  padding: 8px 15px;
-  border-radius: 4px;
+.employee-table th,
+td {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.employee-table th {
+  background: #f3f3fa;
+}
+
+.status {
+  color: red;
+  background: #ffe5e5;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Payroll Switch */
+.payroll-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+  background-color: #4CAF50;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+
+.logo {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  padding: 10px 0;
   cursor: pointer;
 }
 
-table {
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.employee-table {
   width: 100%;
   border-collapse: collapse;
+  margin-top: 20px;
 }
 
-thead {
-  background-color: #f3f2f7;
-}
-
-th,
-td {
-  padding: 10px;
+.employee-table th, .employee-table td {
   border: 1px solid #ddd;
+  padding: 8px;
 }
 
-tbody tr:hover {
-  background-color: #f9f9f9;
+.btn {
+  padding: 8px 15px;
+  cursor: pointer;
 }
+
+.btn.primary {
+  background: #6c63ff;
+  color: white;
+  border: none;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.form-grid label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-grid input, .form-grid select {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.exp-inputs {
+  display: flex;
+  gap: 5px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#closeModal {
+  margin-left: 10px;
+}
+

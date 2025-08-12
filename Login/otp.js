@@ -1,6 +1,11 @@
 $(document).ready(function () {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // API endpoints
+  const sendOtpAPI = "https://ntts-dev.nimapinfotech.com/api/auth/login-with-otp";
+  const verifyOtpAPI = "https://ntts-dev.nimapinfotech.com/api/auth/login-with-otp/confirm";
+
+  // Send OTP
   $("#sendOtpBtn").click(function () {
     let email = $("#loginEmail").val().trim();
     $("#emailError").text("");
@@ -13,22 +18,23 @@ $(document).ready(function () {
     $(this).prop("disabled", true).text("Sending...");
 
     $.ajax({
-      url: "https://your-api.com/send-otp",
+      url: sendOtpAPI,
       method: "POST",
       contentType: "application/json",
       data: JSON.stringify({ email }),
-      success: function () {
-        alert("OTP sent to your email");
+      success: function (res) {
+        alert("✅ OTP sent to your email");
         $("#otpSection").slideDown();
         $("#sendOtpBtn").text("Resend OTP").prop("disabled", false);
       },
-      error: function () {
-        alert("Failed to send OTP");
+      error: function (xhr) {
+        alert(xhr.responseJSON?.message || "❌ Failed to send OTP");
         $("#sendOtpBtn").prop("disabled", false).text("Send OTP");
       }
     });
   });
 
+  // Verify OTP
   $("#otpForm").submit(function (e) {
     e.preventDefault();
 
@@ -43,7 +49,7 @@ $(document).ready(function () {
     $("#verifyOtpBtn").prop("disabled", true).text("Verifying...");
 
     $.ajax({
-      url: "https://your-api.com/verify-otp",
+      url: verifyOtpAPI,
       method: "POST",
       contentType: "application/json",
       data: JSON.stringify({
@@ -51,12 +57,17 @@ $(document).ready(function () {
         otp
       }),
       success: function (res) {
-        alert("OTP verified successfully");
+        alert("✅ OTP verified successfully");
+
+        // Save token/user data
+        localStorage.setItem("accessToken", res.token);
         localStorage.setItem("userData", JSON.stringify(res.userData));
-        window.location.href = "/dashboard.html";
+
+        // Redirect
+        window.location.href = "../EmployeeList/employees.html";
       },
-      error: function () {
-        alert("Invalid OTP");
+      error: function (xhr) {
+        alert(xhr.responseJSON?.message || "❌ Invalid OTP");
         $("#verifyOtpBtn").prop("disabled", false).text("Verify OTP");
       }
     });

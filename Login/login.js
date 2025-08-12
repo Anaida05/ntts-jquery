@@ -29,7 +29,7 @@ $(document).ready(function () {
     $("#loginBtn").prop("disabled", true).text("Signing in...");
 
     $.ajax({
-      url: "https://ntts-qa.nimapinfotech.com/api/auth/login",
+      url: "https://ntts-dev.nimapinfotech.com/api/auth/login",
       method: "POST",
       contentType: "application/json",
       data: JSON.stringify({ email: email.toLowerCase(), password }),
@@ -37,18 +37,14 @@ $(document).ready(function () {
         alert("Login successful!");
         // Store tokens & redirect
         localStorage.setItem("userData", JSON.stringify(res.userData));
+        localStorage.setItem("jwtToken", JSON.stringify(res.data.jwtToken));
         window.location.href = "../EmployeeList/employees.html";
+        console.log("response",res)
       },
       error: function (err) {
         alert(err.responseJSON?.message || "Server error");
         $("#loginBtn").prop("disabled", false).text("Sign in");
       }
-    });
-  });
-
-  $("#googleLogin").click(function () {
-    $.get("https://ntts-qa.nimapinfotech.com/api/auth/login", function (res) {
-      window.location.href = res.googleLoginUrl;
     });
   });
 });

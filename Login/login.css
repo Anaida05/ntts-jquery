@@ -100,21 +100,6 @@ button:disabled {
   background-color: #a99ff5;
 }
 
-.google-signin-button {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ccc;
-  padding: 8px;
-  margin-top: 15px;
-  cursor: pointer;
-  border-radius: 1.25rem;
-}
-
-.google-signin-button img {
-  height: 20px;
-  margin-right: 8px;
-}
-
 .error-message {
   color: red;
   font-size: 12px;

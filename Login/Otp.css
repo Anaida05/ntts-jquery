@@ -5,21 +5,29 @@ body {
 }
 
 .auth-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 0.7fr 0.3fr;
   height: 100vh;
+}
+.left-container{
+  display: flex;
+  flex-direction: column;
+}
+.left-container img{
+  position: absolute;
+  left: 20px;
+  top: 20px;
 }
 
 .auth-card {
   background: white;
   width: 100%;
   max-width: 1100px;
-  /* display: grid; */
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   height: 100%;
+  position: relative;
 }
 
 .brand-logo {
@@ -31,10 +39,11 @@ body {
 .auth-content {
   display: flex;
   width: 100%;
+  position: absolute;
+  top: 9.063rem;
 }
 
 .auth-image {
-  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -45,7 +54,6 @@ body {
 }
 
 .auth-form {
-  flex: 1;
   padding: 40px;
 }
 
