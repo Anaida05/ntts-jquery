@@ -2,8 +2,8 @@ $(document).ready(function () {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // API endpoints
-  const sendOtpAPI = "https://ntts-dev.nimapinfotech.com/api/auth/login-with-otp";
-  const verifyOtpAPI = "https://ntts-dev.nimapinfotech.com/api/auth/login-with-otp/confirm";
+  const sendOtpAPI = "https://ntts-qa.nimapinfotech.com/api/auth/login-with-otp";
+  const verifyOtpAPI = "https://ntts-qa.nimapinfotech.com/api/auth/login-with-otp/confirm";
 
   // Send OTP
   $("#sendOtpBtn").click(function () {

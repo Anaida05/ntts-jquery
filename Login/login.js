@@ -29,7 +29,7 @@ $(document).ready(function () {
     $("#loginBtn").prop("disabled", true).text("Signing in...");
 
     $.ajax({
-      url: "https://ntts-dev.nimapinfotech.com/api/auth/login",
+      url: "https://ntts-qa.nimapinfotech.com/api/auth/login",
       method: "POST",
       contentType: "application/json",
       data: JSON.stringify({ email: email.toLowerCase(), password }),
